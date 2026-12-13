@@ -5,12 +5,12 @@ import "./App.css";
 
 function App() {
 
-  const theame = "dark";
+  const theme = "dark";
 
   return (
-    <div className={`app-container ${theame}`}>
+    <div className={`app-container ${theme}`}>
 
-      <Siderbar theame={theame} />
+      <Siderbar theme={theme} />
 
     </div>
   );

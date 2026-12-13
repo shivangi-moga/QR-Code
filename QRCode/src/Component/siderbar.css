@@ -3,12 +3,16 @@
 
 .sidebar {
   width: 260px;
-  min-height: 100vh;
-  padding: 25px 18px;
+  min-width: 260px;
+  height: 100vh;
+  padding: 22px 16px;
   display: flex;
   flex-direction: column;
-  transition: 0.3s ease;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-shrink: 0;
   box-sizing: border-box;
+  overflow-y: auto;
 }
 
 /* DARK THEME */
@@ -29,18 +33,19 @@
 
 /* LOGO */
 
-.sidebar > div:first-child {
+.sidebar-logo {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
+  flex-shrink: 0;
 }
 
-.sidebar > div:first-child svg {
+.sidebar-logo svg {
   color: #6366f1;
 }
 
-.sidebar h2 {
+.sidebar-logo h2 {
   font-size: 19px;
   font-weight: 700;
   margin: 0;
@@ -54,34 +59,47 @@
   font-weight: 700;
   letter-spacing: 1.5px;
   color: #94a3b8;
-  margin: 0 0 15px 12px;
+  margin: 0 0 12px 12px;
+  flex-shrink: 0;
 }
 
 /* NAVIGATION */
 
-.sidebar nav {
+.sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  position: static;
 }
 
-/* SIDEBAR LINKS */
+/* LINKS */
 
 .sidebar-link {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 13px 14px;
+  padding: 11px 14px;
+  width: 100%;
+  min-height: 42px;
+  border: none;
   border-radius: 10px;
+  background: transparent;
+  color: inherit;
   text-decoration: none;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
-  color: inherit;
-  background: transparent;
-  border: none;
-  width: 100%;
+  text-align: left;
   cursor: pointer;
   box-sizing: border-box;
+  flex-shrink: 0;
   transition: 0.3s ease;
 }
 
@@ -89,14 +107,14 @@
   flex-shrink: 0;
 }
 
-/* HOVER EFFECT */
+/* HOVER */
 
 .sidebar-link:hover {
   background: rgba(99, 102, 241, 0.12);
   color: #818cf8;
 }
 
-/* ACTIVE LINK */
+/* ACTIVE */
 
 .sidebar-link.active {
   background: #4f46e5;
@@ -107,18 +125,17 @@
 
 .sidebar-bottom {
   margin-top: auto;
+  padding-top: 25px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 30px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 /* LOGOUT */
 
 .logout {
   color: #ef4444;
-  font-family: inherit;
-  text-align: left;
 }
 
 .logout:hover {
@@ -126,7 +143,7 @@
   color: #ef4444;
 }
 
-/* LIGHT THEME MENU */
+/* LIGHT THEME */
 
 .sidebar.light .sidebar-link:hover {
   background: #eef2ff;
@@ -143,10 +160,11 @@
 @media (max-width: 768px) {
   .sidebar {
     width: 220px;
+    min-width: 220px;
     padding: 20px 12px;
   }
 
-  .sidebar h2 {
+  .sidebar-logo h2 {
     font-size: 16px;
   }
 }

@@ -1,92 +1,81 @@
+
 import "./siderbar.css";
 
-import {LayoutDashboard,
-        QrCode,
-        FolderOpen,
-        ChartNoAxesColumn,
-        Palette,
-        Heart,
-        Settings,
-        HelpCircle,
-        LogOut
+import {
+  LayoutDashboard,
+  QrCode,
+  FolderOpen,
+  Palette,
+  Heart,
+  LogOut
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
 
-function Siderbar({ theame }) {
+function Siderbar({ theme }) {
 
-    const menuItems = [
-
+  const menuItems = [
     { name: "Dashboard", path: "/", icon: LayoutDashboard },
     { name: "Create QR", path: "/create", icon: QrCode },
     { name: "My QR Codes", path: "/my-qrcodes", icon: FolderOpen },
-    { name: "Analytics", path: "/analytics", icon: ChartNoAxesColumn },
     { name: "Templates", path: "/templates", icon: Palette },
-    { name: "Favorites", path: "/favorites", icon: Heart },
-    { name: "Settings", path: "/settings", icon: Settings }
+    { name: "Favorites", path: "/favorites", icon: Heart }
+  ];
 
-    ];
+  return (
 
-    return(
+    <aside className={`sidebar ${theme}`}>
 
-        <aside className={`sidebar ${theame}`}>
+      {/* LOGO */}
 
-            <div>
+      <div className="sidebar-logo">
+        <QrCode size={30} />
+        <h2>QR Studio Pro</h2>
+      </div>
 
-                <QrCode size={30}/>
+      {/* MENU HEADING */}
 
-                <h2> QR Studio Pro </h2>
-            
-            </div>
-                    <p className="sidebar headding">MENU</p>
-                <nav> 
+      <p className="sidebar-heading">MENU</p>
 
-                    {menuItems.map((item)=> {
+      {/* NAVIGATION */}
 
-                        const Icon = item.icon;
-    return(
+      <nav className="sidebar-nav">
 
-        <NavLink
-            to={item.path}
+        {menuItems.map((item) => {
 
+          const Icon = item.icon;
+
+          return (
+            <NavLink
+              to={item.path}
               key={item.name}
+              end={item.path === "/"}
+              className={({ isActive }) =>
+                isActive ? "sidebar-link active" : "sidebar-link"
+              }
+            >
+              <Icon size={20} />
+              <span>{item.name}</span>
 
-                className={({ isActive })=> 
+            </NavLink>
+          );
+        })}
 
-                  isActive ? "sidebar-link active" : "sidebar-link"        
-               }
-              >
-          <Icon size={20} />
+      </nav>
 
-            <div>{item.name}</div>
+      {/* LOGOUT */}
 
-             </NavLink>
-              )
-             })}
-                </nav>
-
-
-              <div className="sidebar-bottom">
-
-       <NavLink to="/help" className="sidebar-link">
-
-            <HelpCircle size={20} />
-           <span>Help & Support</span>
-
-        </NavLink>
+      <div className="sidebar-bottom">
 
         <button className="sidebar-link logout">
-
           <LogOut size={20} />
           <span>Logout</span>
-
         </button>
 
       </div>
 
-        </aside>
-
-    );
+    </aside>
+  );
 }
 
 export default Siderbar;
