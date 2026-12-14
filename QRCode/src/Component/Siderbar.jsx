@@ -1,6 +1,5 @@
 
-import "./siderbar.css";
-
+import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   QrCode,
@@ -10,7 +9,7 @@ import {
   LogOut
 } from "lucide-react";
 
-import { NavLink } from "react-router-dom";
+import "./siderbar.css";
 
 function Siderbar({ theme }) {
 
@@ -23,26 +22,17 @@ function Siderbar({ theme }) {
   ];
 
   return (
-
     <aside className={`sidebar ${theme}`}>
-
-      {/* LOGO */}
 
       <div className="sidebar-logo">
         <QrCode size={30} />
         <h2>QR Studio Pro</h2>
       </div>
 
-      {/* MENU HEADING */}
-
       <p className="sidebar-heading">MENU</p>
 
-      {/* NAVIGATION */}
-
       <nav className="sidebar-nav">
-
         {menuItems.map((item) => {
-
           const Icon = item.icon;
 
           return (
@@ -56,22 +46,16 @@ function Siderbar({ theme }) {
             >
               <Icon size={20} />
               <span>{item.name}</span>
-
             </NavLink>
           );
         })}
-
       </nav>
 
-      {/* LOGOUT */}
-
       <div className="sidebar-bottom">
-
         <button className="sidebar-link logout">
           <LogOut size={20} />
           <span>Logout</span>
         </button>
-
       </div>
 
     </aside>

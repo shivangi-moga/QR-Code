@@ -1,68 +1,75 @@
 
-import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+  import { useState } from "react";
+  import { Routes, Route } from "react-router-dom";
 
-import Siderbar from "./Component/Siderbar";
-import Navbar from "./Component/Navbar";
+  import Siderbar from "./Component/Siderbar";
+  import Navbar from "./Component/Navbar";
 
-import DashboardHome from "./Pages/DashboardHome";
-import CreateQR from "./Pages/CreateQR";
+  import DashboardHome from "./Pages/DashboardHome";
+  import CreateQR from "./Pages/CreateQR";
 
-import "./App.css";
+  import Template from "./Pages/Template";
 
-function App() {
+  import "./App.css";
 
-  const [theme, setTheme] = useState("dark");
+  function App() {
 
-  return (
+    const [theme, setTheme] = useState("dark");
 
-    <div className={`app-container ${theme}`}>
+    return (
 
-      {/* Sidebar */}
+      <div className={`app-container ${theme}`}>
 
-      <Siderbar theme={theme} />
+        {/* Sidebar */}
 
-      {/* Main Content */}
+        <Siderbar theme={theme} />
 
-      <div className="main-content">
+        {/* Main Content */}
 
-        {/* Navbar */}
+        <div className="main-content">
 
-        <Navbar
-          theme={theme}
-          setTheme={setTheme}
-        />
+          {/* Navbar */}
 
-        {/* Pages */}
+          <Navbar
+            theme={theme}
+            setTheme={setTheme}
+          />
 
-        <div className="page-content">
+          {/* Pages */}
 
-          <Routes>
+          <div className="page-content">
 
-            {/* Dashboard Page */}
+            <Routes>
 
-            <Route
-              path="/"
-              element={<DashboardHome />}
-            />
+              {/* Dashboard Page */}
 
-            {/* Create QR Page */}
+              <Route
+                path="/"
+                element={<DashboardHome />}
+              />
 
-            <Route
-              path="/create"
-              element={<CreateQR />}
-            />
+              {/* Create QR Page */}
 
-          </Routes>
+              <Route
+                path="/create"
+                element={<CreateQR />}
+              />
+
+              <Route 
+              path="/templates" 
+              element={<Template />}
+               />
+
+            </Routes>
+
+          </div>
 
         </div>
 
       </div>
 
-    </div>
+    );
 
-  );
+  }
 
-}
-
-export default App;
+  export default App;

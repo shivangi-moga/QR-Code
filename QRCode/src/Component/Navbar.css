@@ -48,8 +48,11 @@
 }
 
 .brand-info span {
-  font-size: 11px;
-  color: var(--secondary-text);
+  color: var(--muted-color);
+}
+
+.profile-info span {
+  color: var(--muted-color);
 }
 
 

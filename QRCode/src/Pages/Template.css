@@ -1,0 +1,470 @@
+
+
+/* LIGHT THEME */
+
+body.light .template-page {
+  color: #1e293b;
+}
+
+body.light .template-upload,
+body.light .frame-card,
+body.light .final-preview-section {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+body.light .mini-frame-area {
+  background: #f1f3f9;
+}
+
+body.light .select-frame-btn {
+  background: #e8eaf5;
+  color: #252b45;
+}
+
+body.light .frames-heading p,
+body.light .template-header p {
+  color: #64748b;
+}
+
+body.light .selected-name {
+  color: #475569;
+}
+
+/* DARK THEME */
+
+body.dark .template-page {
+  color: #ffffff;
+}
+
+body.dark .template-upload,
+body.dark .frame-card,
+body.dark .final-preview-section {
+  background: #202033;
+  border-color: #34344a;
+}
+
+body.dark .mini-frame-area {
+  background: #171725;
+}
+
+body.dark .select-frame-btn {
+  background: #34344a;
+  color: white;
+}
+
+
+/* Main Page */
+
+.template-page {
+  padding: 25px;
+  color: var(--text-color, #fff);
+}
+
+.template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.template-header h2 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.template-header p,
+.frames-heading p {
+  color: #999;
+  margin: 0;
+  font-size: 14px;
+}
+
+.template-icon {
+  background: #4f46e5;
+  padding: 13px;
+  border-radius: 12px;
+  color: white;
+}
+
+/* Upload Section */
+
+.template-upload {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: var(--card-bg, #202033);
+  border: 1px solid #34344a;
+  border-radius: 13px;
+  margin-bottom: 30px;
+}
+
+.upload-icon {
+  background: #312e81;
+  color: #a5b4fc;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.upload-details h3 {
+  margin: 0 0 5px;
+}
+
+.upload-details p {
+  color: #999;
+  font-size: 13px;
+  margin: 0;
+}
+
+.upload-details small {
+  display: block;
+  color: #60a5fa;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+
+.upload-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #4f46e5;
+  padding: 11px 18px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Frame Heading */
+
+.frames-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.frames-heading h3 {
+  margin: 0 0 6px;
+}
+
+.frames-heading > span {
+  background: #312e81;
+  color: #c7d2fe;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Frame Grid */
+
+.frames-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.frame-card {
+  background: var(--card-bg, #202033);
+  border: 1px solid #34344a;
+  border-radius: 13px;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  min-width: 0;
+}
+
+.frame-card:hover {
+  border-color: #6366f1;
+  transform: translateY(-3px);
+}
+
+.frame-card.active-frame {
+  border: 2px solid #6366f1;
+}
+
+.frame-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.frame-card-title h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.frame-check {
+  background: #4f46e5;
+  color: white;
+  padding: 5px;
+  display: flex;
+  border-radius: 50%;
+}
+.mini-frame-area {
+  min-height: 185px;
+  background: var(--preview-bg, #f1f2f8);
+  border-radius: 9px;
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* Common QR Frame */
+
+.tech-qr-frame {
+  display: inline-block;
+  padding: 6px;
+  border-radius: 18px;
+}
+
+.tech-qr-inner {
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tech-qr-inner img {
+  width: 145px;
+  height: 145px;
+  display: block;
+  object-fit: contain;
+  background: white;
+}
+
+.tech-qr-inner h5 {
+  margin: 9px 0 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.placeholder-qr {
+  color: #333;
+  display: block;
+  margin: 35px auto;
+}
+
+/* 1. Sunset Pink */
+
+.frame-one {
+  background: linear-gradient(135deg, #FF512F, #DD2476);
+}
+
+.frame-one h5 {
+  color: #DD2476;
+}
+
+/* 2. Ocean Fresh */
+
+.frame-two {
+  background: linear-gradient(135deg, #00C9FF, #92FE9D);
+}
+
+.frame-two h5 {
+  color: #008B9A;
+}
+
+/* 3. Purple Glow */
+
+.frame-three {
+  background: linear-gradient(135deg, #7F00FF, #E100FF);
+}
+
+.frame-three h5 {
+  color: #7F00FF;
+}
+
+/* 4. Nature Green */
+
+.frame-four {
+  background: linear-gradient(135deg, #11998E, #38EF7D);
+}
+
+.frame-four h5 {
+  color: #11998E;
+}
+
+/* 5. Golden */
+
+.frame-five {
+  background: linear-gradient(135deg, #F7971E, #FFD200);
+}
+
+.frame-five h5 {
+  color: #C47B00;
+}
+
+/* 6. Black Premium */
+
+.frame-six {
+  background: linear-gradient(135deg, #232526, #414345);
+}
+
+.frame-six h5 {
+  color: #292D32;
+}
+
+/* 7. Sky Blue */
+
+.frame-seven {
+  background: linear-gradient(
+    135deg,
+    #0052D4,
+    #6FB1FC,
+    #B2FEFA
+  );
+}
+
+.frame-seven h5 {
+  color: #0052D4;
+}
+
+/* Select Button */
+
+.select-frame-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #34344a;
+  color: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.active-frame .select-frame-btn {
+  background: #4f46e5;
+}
+
+/* Final Preview */
+
+.final-preview-section {
+  background: var(--card-bg, #202033);
+  border: 1px solid #34344a;
+  border-radius: 13px;
+  padding: 25px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.final-preview-section h3 {
+  margin-top: 0;
+}
+
+.final-frame {
+  margin: 20px auto;
+}
+
+.final-frame .tech-qr-inner img {
+  width: 240px;
+  height: 240px;
+}
+
+.selected-name {
+  color: #aaa;
+  margin-bottom: 15px;
+}
+
+.final-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  background: #0875d1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.final-download-btn:hover {
+  background: #064b9b;
+}
+
+.empty-final-preview {
+  padding: 35px;
+  color: #999;
+}
+
+/* Techstrut Orange + Blue Border */
+
+.tech-qr-frame.frame-eight {
+  box-sizing: border-box !important;
+  border: 6px solid transparent !important;
+  border-radius: 22px !important;
+
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(
+      135deg,
+      #ffae32 0%,
+      #ffae32 50%,
+      #087ac2 50%,
+      #087ac2 100%
+    ) border-box;
+
+  padding: 8px;
+  box-shadow: none;
+}
+
+.tech-qr-frame.frame-eight .tech-qr-inner {
+  background: #ffffff;
+  border-radius: 14px;
+}
+
+.tech-qr-frame.frame-eight h5 {
+  color: #087ac2;
+}
+
+.template-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 22px;
+  margin-top: 15px;
+
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.template-page-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .frames-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .frames-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .template-upload {
+    flex-wrap: wrap;
+  }
+
+  .upload-btn {
+    margin-left: 0;
+  }
+}

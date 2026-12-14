@@ -1,229 +1,365 @@
+import { useState, useEffect, useRef } from "react";
+import QRCodeStyling from "qr-code-styling";
+import Qrcodestyling from "./Qrcodestyling.jsx";
 
-import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Palette } from "lucide-react";
 
-import QRCode from "qrcode";
-
-import {
-  QrCode,
-  Link,
-  Plus,
-  Download,
-  Trash2
-} from "lucide-react";
-
+import "../App.css";
 import "./CreateQR.css";
 
 function CreateQR() {
-    
+
   const [link, setLink] = useState("");
-  const [qr, setQr] = useState("");
-  const [error, setError] = useState("");
+  const [generatedLink, setGeneratedLink] = useState("");
+
+  const qrRef = useRef(null);
+  const qrCode = useRef(null);
+
+  const [settings, setSettings] = useState({
+    theme: "default",
+    pattern: "square",
+    qrColor: "#000000",
+    bgColor: "#ffffff",
+    gradient: false,
+    gradientColor: "#8b5cf6",
+    cornerSquare: "extra-rounded",
+    cornerDot: "dot",
+    cornerColor: "#000000",
+    logo: "",
+    logoSize: 0.3,
+    margin: 10,
+    exportSize: 1024
+  });
+
+  // Initialize QR Code
+
+  useEffect(() => {
+
+    qrCode.current = new QRCodeStyling({
+
+      width: 300,
+      height: 300,
+      type: "canvas",
+
+      data: "https://example.com",
+
+      margin: settings.margin,
+
+      qrOptions: {
+        errorCorrectionLevel: "H"
+      },
+
+      dotsOptions: {
+        color: settings.qrColor,
+        type: settings.pattern
+      },
+
+      backgroundOptions: {
+        color: settings.bgColor
+      },
+
+      cornersSquareOptions: {
+        color: settings.cornerColor,
+        type: settings.cornerSquare
+      },
+
+      cornersDotOptions: {
+        color: settings.cornerColor,
+        type: settings.cornerDot
+      },
+
+      imageOptions: {
+        crossOrigin: "anonymous",
+        margin: 5,
+        imageSize: settings.logoSize
+      }
+
+    });
+
+    if (qrRef.current) {
+      qrCode.current.append(qrRef.current);
+    }
+
+    return () => {
+
+      if (qrRef.current) {
+        qrRef.current.innerHTML = "";
+      }
+
+    };
+
+  }, []);
+
+  // Update QR Code
+
+  useEffect(() => {
+
+    if (!qrCode.current) return;
+
+    const dotsOptions = {
+      color: settings.qrColor,
+      type: settings.pattern
+    };
+
+    if (settings.gradient) {
+
+      dotsOptions.gradient = {
+
+        type: "linear",
+        rotation: 0,
+
+        colorStops: [
+          {
+            offset: 0,
+            color: settings.qrColor
+          },
+          {
+            offset: 1,
+            color: settings.gradientColor
+          }
+        ]
+
+      };
+
+    }
+
+    qrCode.current.update({
+
+      width: 300,
+      height: 300,
+
+      data: generatedLink || "https://example.com",
+
+      margin: settings.margin,
+
+      dotsOptions,
+
+      backgroundOptions: {
+        color: settings.bgColor
+      },
+
+      cornersSquareOptions: {
+        color: settings.cornerColor,
+        type: settings.cornerSquare
+      },
+
+      cornersDotOptions: {
+        color: settings.cornerColor,
+        type: settings.cornerDot
+      },
+
+      image: settings.logo || undefined,
+
+      imageOptions: {
+        crossOrigin: "anonymous",
+        margin: 5,
+        imageSize: settings.logoSize,
+        hideBackgroundDots: true
+      }
+
+    });
+
+  }, [generatedLink, settings]);
 
   // Generate QR Code
 
-  const generateQR = async () => {
+  function generateQR() {
 
-    if (!link.trim()) {
-      setError("Please enter your website link!");
-      setQr("");
+    if (link.trim() === "") {
+
+      alert("Please enter a valid Link");
       return;
+
     }
 
     try {
 
-      const image = await QRCode.toDataURL(link.trim(), {
-        width: 300,
-        margin: 2,
-        color: {
-          dark: "#000000",
-          light: "#FFFFFF"
-        }
-      });
+      new URL(link.trim());
 
-      setQr(image);
-      setError("");
+      setGeneratedLink(link.trim());
 
-    } catch (err) {
+    } catch {
 
-      setError("Unable to generate QR code.");
+      alert("Please enter a valid website URL including https://");
 
     }
 
-  };
+  }
 
+  // Download QR Code
 
-  // Clear Input
+  async function downloadQR(format) {
 
-  const clearInput = () => {
+    if (!qrCode.current || !generatedLink) {
 
-    setLink("");
-    setQr("");
-    setError("");
+      alert("Please generate QR Code first.");
+      return;
 
-  };
+    }
 
+    try {
 
-  // Download QR
+      qrCode.current.update({
 
-  const downloadQR = () => {
+        width: Number(settings.exportSize),
+        height: Number(settings.exportSize)
 
-    if (!qr) return;
+      });
 
-    const downloadLink = document.createElement("a");
+      await qrCode.current.download({
 
-    downloadLink.href = qr;
-    downloadLink.download = "My-QRCode.png";
+        name: "my-qr-code",
+        extension: format
 
-    downloadLink.click();
+      });
 
-  };
+    } catch (error) {
 
+      console.log("Download Error:", error);
+
+      alert("QR download failed.");
+
+    } finally {
+
+      qrCode.current.update({
+
+        width: 300,
+        height: 300
+
+      });
+
+    }
+
+  }
 
   return (
 
     <div className="create-qr-page">
 
-      {/* Page Heading */}
+      <div className="create-qr-card">
 
-      <div className="create-heading">
+        {/* LEFT SECTION */}
 
-        <div>
-          <h1>Create QR Code</h1>
+        <div className="create-qr-left">
 
-          <p>
-            Enter your link and generate your QR code instantly.
-          </p>
-        </div>
+          <div className="qr-heading">
 
-        <div className="heading-icon">
-          <QrCode size={30} />
-        </div>
+            <h1>Link To QRCode</h1>
 
-      </div>
-
-
-      {/* Main QR Container */}
-
-      <div className="create-qr-container">
-
-
-        {/* Input Section */}
-
-        <div className="qr-input-card">
-
-          <div className="card-heading">
-
-            <div className="input-icon">
-              <Link size={22} />
-            </div>
-
-            <div>
-              <h2>Enter Your Link</h2>
-              <p>Paste your website URL below.</p>
-            </div>
+            <p>
+              Generate, customize, and download your QR
+              codes with just one click.
+            </p>
 
           </div>
 
+          {/* URL INPUT */}
 
-          <label>Website URL</label>
-
-          <div className="link-input-box">
+          <div className="qr-input-section">
 
             <input
-              type="text"
-              placeholder="https://example.com"
+              type="url"
+              placeholder="Enter your website link"
               value={link}
-              onChange={(e) => {
-                setLink(e.target.value);
-                setError("");
+              onChange={(e) => setLink(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") generateQR();
               }}
             />
 
-            {link && (
-              <button
-                className="clear-input-btn"
-                onClick={clearInput}
-                title="Clear"
-              >
-                <Trash2 size={18} />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={generateQR}
+            >
+              Generate QR Code
+            </button>
 
           </div>
 
+          {/* CUSTOMIZATION */}
 
-          {error && (
-            <p className="qr-error">{error}</p>
-          )}
+          <div className="qr-customization-wrapper">
 
+            <Qrcodestyling
+              settings={settings}
+              setSettings={setSettings}
+              qrCode={qrCode}
+            />
 
-          <button
-            className="generate-qr-btn"
-            onClick={generateQR}
-          >
-            <Plus size={19} />
-            Generate QR Code
-          </button>
-
-
-          <div className="input-tip">
-            <QrCode size={18} />
-
-            <p>
-              Enter any website URL to create your QR code.
-            </p>
           </div>
 
         </div>
 
+        {/* RIGHT SECTION */}
 
-        {/* Preview Section */}
+        <div className="create-qr-right">
 
-        <div className="qr-result-card">
+          <div className="preview-header">
 
-          <h2>QR Preview</h2>
+            <h2>QR Code Preview</h2>
 
-          <p>Your generated QR code will appear here.</p>
-
-
-          <div className="qr-output">
-
-            {qr ? (
-
-              <img
-                src={qr}
-                alt="Generated QR Code"
-                className="generated-qr"
-              />
-
-            ) : (
-
-              <div className="empty-qr">
-
-                <QrCode size={75} />
-
-                <span>QR Code Preview</span>
-
-                <small>Your QR code will appear here</small>
-
-              </div>
-
-            )}
+            <span>Live Preview</span>
 
           </div>
 
+          <div className="qr-preview-card">
 
-          {qr && (
+            {/* QR Code */}
 
-            <button
-              className="download-qr-btn"
-              onClick={downloadQR}
-            >
-              <Download size={19} />
-              Download QR Code
-            </button>
+            <div className="qr-box">
 
-          )}
+              <div
+                ref={qrRef}
+                className="qr-render-target"
+              ></div>
+
+            </div>
+
+            {/* QR Status */}
+
+            <p className="qr-status">
+
+              {generatedLink
+                ? "Your QR Code is ready!"
+                : "Enter your website link to generate QR"}
+
+            </p>
+
+            {/* Download Buttons */}
+
+            <div className="download-section">
+
+              <h3>Download QR Code</h3>
+
+              <div className="download-buttons">
+
+                <button
+                  type="button"
+                  onClick={() => downloadQR("png")}
+                  disabled={!generatedLink}
+                >
+                  Download PNG
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => downloadQR("svg")}
+                  disabled={!generatedLink}
+                >
+                  Download SVG
+                </button>
+
+                <Link to="/templates" className="template-page-btn">
+                  <Palette size={18} />
+                      Go to Templates
+                  </Link>
+
+              </div>
+
+            </div>
+
+          </div>
 
         </div>
 

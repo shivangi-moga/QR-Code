@@ -1,47 +1,76 @@
+/* GLOBAL RESET */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* BODY */
-
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: #0f172a;
+html {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
 }
 
-/* ROOT */
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
 
 #root {
   width: 100%;
   min-height: 100vh;
 }
 
-/* APP CONTAINER */
-
-.app-container {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-}
-
 /* DARK THEME */
 
 .app-container.dark {
-  background: #0f172a;
-  color: white;
+  --app-bg: #0f172a;
+  --card-bg: #1e1e2d;
+  --input-bg: #191929;
+  --text-color: #ffffff;
+  --muted-color: #a5a5b8;
+  --border-color: #343447;
+  --primary-color: #7652ed;
+  --hover-bg: #342956;
+  --sidebar-bg: #191929;
+  --navbar-bg: #191929;
+  --surface-bg: #252538;
+
+  background: var(--app-bg);
+  color: var(--text-color);
 }
 
 /* LIGHT THEME */
 
 .app-container.light {
-  background: #f8fafc;
-  color: #1e293b;
+  --app-bg: #f4f6fb;
+  --card-bg: #ffffff;
+  --input-bg: #f8f9fc;
+  --text-color: #202333;
+  --muted-color: #687086;
+  --border-color: #e0e4ed;
+  --primary-color: #7652ed;
+  --hover-bg: #f0edff;
+  --sidebar-bg: #ffffff;
+  --navbar-bg: #ffffff;
+  --surface-bg: #f1f3f9;
+
+  background: var(--app-bg);
+  color: var(--text-color);
+}
+
+/* APP CONTAINER */
+
+.app-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* MAIN CONTENT */
@@ -49,6 +78,133 @@ body {
 .main-content {
   flex: 1;
   min-width: 0;
+  min-height: 100vh;
   padding: 25px;
   overflow-x: hidden;
+  background: var(--app-bg);
+  color: var(--text-color);
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+  background: var(--app-bg);
+  color: var(--text-color);
+}
+
+/* NAVBAR */
+
+.app-container .navbar {
+  background: var(--navbar-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* SIDEBAR */
+
+.app-container .sidebar {
+  background: var(--sidebar-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* TEXT */
+
+.app-container h1,
+.app-container h2,
+.app-container h3,
+.app-container h4,
+.app-container label {
+  color: var(--text-color);
+}
+
+.app-container p {
+  color: var(--muted-color);
+}
+
+/* CARDS */
+
+.app-container .card,
+.app-container .qr-customization,
+.app-container .qr-preview-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* INPUTS */
+
+.app-container input:not([type="color"]):not([type="range"]):not([type="checkbox"]):not([type="file"]),
+.app-container textarea,
+.app-container select {
+  background: var(--input-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.app-container input::placeholder,
+.app-container textarea::placeholder {
+  color: var(--muted-color);
+}
+
+/* TABS */
+
+.app-container .tab-btn,
+.app-container .theme-btn {
+  background: var(--input-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.app-container .tab-btn.active,
+.app-container .theme-btn.active {
+  background: var(--hover-bg);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* DOWNLOAD SECTION */
+
+.app-container .download-section {
+  background: var(--input-bg);
+  border-color: var(--border-color);
+}
+
+.app-container .download-section h3 {
+  color: var(--text-color);
+}
+
+/* BUTTONS */
+
+.app-container .download-buttons button,
+.app-container .qr-input-section button {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* TRANSITIONS */
+
+.app-container,
+.app-container .navbar,
+.app-container .sidebar,
+.app-container .qr-customization,
+.app-container .qr-preview-card {
+  transition: background 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 10px;
+  }
 }
