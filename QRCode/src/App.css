@@ -1,3 +1,4 @@
+
 /* GLOBAL RESET */
 
 * {
@@ -6,22 +7,22 @@
   box-sizing: border-box;
 }
 
-html {
+html,
+body,
+#root {
   width: 100%;
   min-height: 100%;
+}
+
+html,
+body {
   overflow-x: hidden;
 }
 
 body {
-  width: 100%;
   min-width: 320px;
   min-height: 100vh;
   font-family: Arial, sans-serif;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
 }
 
 /* DARK THEME */
@@ -68,9 +69,26 @@ body {
   display: flex;
   width: 100%;
   min-height: 100vh;
+  height: auto;
   background: var(--app-bg);
   color: var(--text-color);
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 314px;
+  min-width: 314px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 100;
+  background: var(--sidebar-bg);
+  color: var(--text-color);
 }
 
 /* MAIN CONTENT */
@@ -79,22 +97,20 @@ body {
   flex: 1;
   min-width: 0;
   min-height: 100vh;
-  padding: 25px;
-  overflow-x: hidden;
-  background: var(--app-bg);
-  color: var(--text-color);
-}
-
-/* PAGE CONTENT */
-
-.page-content {
-  width: 100%;
-  min-width: 0;
+  height: auto;
+  margin-left: 314px;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
   background: var(--app-bg);
   color: var(--text-color);
 }
 
 /* NAVBAR */
+
+.main-content > nav {
+  flex-shrink: 0;
+}
 
 .app-container .navbar {
   background: var(--navbar-bg);
@@ -102,12 +118,17 @@ body {
   border-color: var(--border-color);
 }
 
-/* SIDEBAR */
+/* PAGE CONTENT */
 
-.app-container .sidebar {
-  background: var(--sidebar-bg);
+.page-content {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  min-height: 0;
+  padding: 20px 30px;
+  overflow: visible;
+  background: var(--app-bg);
   color: var(--text-color);
-  border-color: var(--border-color);
 }
 
 /* TEXT */
@@ -191,20 +212,152 @@ body {
 .app-container .sidebar,
 .app-container .qr-customization,
 .app-container .qr-preview-card {
-  transition: background 0.3s ease, color 0.3s ease,
+  transition: background 0.3s ease,
+    color 0.3s ease,
     border-color 0.3s ease;
 }
 
-/* RESPONSIVE */
 
-@media (max-width: 768px) {
-  .main-content {
-    padding: 16px;
-  }
+/* PAGE LAYOUT FIX */
+
+.app-container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
 }
 
-@media (max-width: 480px) {
-  .main-content {
-    padding: 10px;
+.main-content {
+  width: calc(100% - 314px);
+  min-width: 0;
+  flex: 1;
+  margin-left: 314px;
+}
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+  padding: 20px 30px;
+  box-sizing: border-box;
+}
+
+/* MOBILE FIX */
+
+@media (max-width: 768px) {
+
+  .app-container {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
   }
+
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    flex: 1 1 100%;
+  }
+
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .dashboard-home,
+  .dashboard-section,
+  .quick-actions-grid,
+  .templates-grid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .quick-actions-grid,
+  .templates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    height: auto;
+    flex: 1;
+    margin-left: 0;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .page-content {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    padding: 15px;
+    overflow: visible;
+  }
+
+  .navbar {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* MOBILE SIDEBAR */
+
+  .sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+  }
+
 }

@@ -1,25 +1,17 @@
 
-/* Navbar Main */
+/* NAVBAR */
 
 .navbar {
   width: 100%;
   min-height: 75px;
-  padding: 12px 30px;
-
+  padding: 15px 25px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  background: var(--card-bg);
-  color: var(--text-color);
-
-  border-bottom: 1px solid var(--border-color);
-
-  transition: 0.3s;
+  box-sizing: border-box;
 }
 
-
-/* Logo and Brand */
+/* NAVBAR BRAND */
 
 .navbar-brand {
   display: flex;
@@ -28,178 +20,119 @@
 }
 
 .navbar-logo {
-  width: 43px;
-  height: 43px;
-
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: #6366f1;
-  color: white;
-
-  border-radius: 11px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #6366f1;
 }
 
 .brand-info h2 {
-  font-size: 18px;
-  margin: 0 0 4px;
+  margin: 0;
+  font-size: 20px;
   font-weight: 700;
 }
 
 .brand-info span {
-  color: var(--muted-color);
+  font-size: 12px;
 }
 
-.profile-info span {
-  color: var(--muted-color);
-}
-
-
-/* Right Side */
+/* NAVBAR ACTIONS */
 
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-
-/* Buttons */
+/* THEME BUTTON */
 
 .navbar-icon-btn {
-  position: relative;
-
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
-  padding: 10px 13px;
-
-  border: 1px solid var(--border-color);
+  padding: 10px 14px;
   border-radius: 9px;
-
-  background: var(--app-bg);
-  color: var(--text-color);
-
+  border: 1px solid #374151;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .navbar-icon-btn:hover {
-  border-color: #6366f1;
-  color: #818cf8;
+  background: rgba(99, 102, 241, 0.15);
 }
 
+/* HAMBURGER BUTTON */
 
-/* Notification */
-
-.notification-btn {
-  width: 42px;
-  height: 42px;
-  padding: 0;
-}
-
-.notification-dot {
-  position: absolute;
-  top: 8px;
-  right: 9px;
-
-  width: 7px;
-  height: 7px;
-
-  background: #ef4444;
-  border-radius: 50%;
-}
-
-
-/* Profile */
-
-.navbar-profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding-left: 15px;
-  border-left: 1px solid var(--border-color);
-}
-
-.profile-avatar {
-  width: 40px;
-  height: 40px;
-
-  display: flex;
+.menu-toggle {
+  display: none;
   align-items: center;
   justify-content: center;
-
-  background: #6366f1;
-  color: white;
-
-  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
 }
 
-.profile-info h4 {
-  font-size: 13px;
-  margin: 0 0 4px;
-}
+/* MOBILE VIEW */
 
-.profile-info span {
-  font-size: 11px;
-  color: var(--secondary-text);
-}
-
-
-/* Mobile Responsive */
-
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
   .navbar {
+    width: 100%;
+    min-height: 65px;
     padding: 12px 15px;
+    gap: 10px;
   }
 
-  .navbar-actions {
+  /* SHOW HAMBURGER */
+
+  .menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  /* BRAND */
+
+  .navbar-brand {
     gap: 8px;
-  }
-
-  .brand-info span {
-    display: none;
-  }
-
-  .brand-info h2 {
-    font-size: 14px;
+    min-width: 0;
   }
 
   .navbar-logo {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
-  .theme-toggle {
-    width: 40px;
-    height: 40px;
-    padding: 0;
+  .navbar-logo svg {
+    width: 22px;
   }
 
-  .theme-toggle span {
-    display: none;
+  .brand-info h2 {
+    font-size: 15px;
   }
 
-  .notification-btn {
-    width: 40px;
-    height: 40px;
+  .brand-info span {
+    font-size: 10px;
   }
 
-  .navbar-profile {
-    padding-left: 8px;
+  /* THEME BUTTON */
+
+  .navbar-actions {
+    margin-left: auto;
   }
 
-  .profile-avatar {
-    width: 35px;
-    height: 35px;
+  .navbar-icon-btn {
+    padding: 8px;
   }
 
-  .profile-info {
+  .navbar-icon-btn span {
     display: none;
   }
 

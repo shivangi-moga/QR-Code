@@ -3,13 +3,12 @@ import {
   QrCode,
   Sun,
   Moon,
-  Bell,
-  UserRound
+  Menu
 } from "lucide-react";
 
 import "./Navbar.css";
 
-function Navbar({ theme, setTheme }) {
+function Navbar({ theme, setTheme, setSidebarOpen }) {
 
   const changeTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
@@ -19,7 +18,14 @@ function Navbar({ theme, setTheme }) {
 
     <nav className="navbar">
 
-      {/* Logo and Brand */}
+      {/* Mobile Toggle Button */}
+
+      <button
+        className="menu-toggle"
+        onClick={() => setSidebarOpen(true)}
+      >
+        <Menu size={25} />
+      </button>
 
       <div className="navbar-brand">
 
@@ -34,12 +40,7 @@ function Navbar({ theme, setTheme }) {
 
       </div>
 
-
-      {/* Navbar Right Side */}
-
       <div className="navbar-actions">
-
-        {/* Theme Button */}
 
         <button
           className="navbar-icon-btn theme-toggle"
@@ -59,39 +60,11 @@ function Navbar({ theme, setTheme }) {
 
         </button>
 
-
-        {/* Notification */}
-
-        <button
-          className="navbar-icon-btn notification-btn"
-          title="Notifications"
-        >
-          <Bell size={20} />
-          <span className="notification-dot"></span>
-        </button>
-
-
-        {/* User Profile */}
-
-        <div className="navbar-profile">
-
-          <div className="profile-avatar">
-            <UserRound size={21} />
-          </div>
-
-          <div className="profile-info">
-            <h4>My Account</h4>
-            <span>QR Studio User</span>
-          </div>
-
-        </div>
-
       </div>
 
     </nav>
 
   );
-
 }
 
 export default Navbar;

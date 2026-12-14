@@ -4,7 +4,6 @@ import {
   Plus,
   Palette,
   LayoutTemplate,
-  Images,
   BookOpen,
   ArrowUpRight,
   Globe,
@@ -21,8 +20,6 @@ import "./DashboardHome.css";
 
 function DashboardHome() {
 
-  // Quick Actions
-
   const quickActions = [
     {
       title: "Create QR",
@@ -37,25 +34,8 @@ function DashboardHome() {
       icon: LayoutTemplate,
       link: "/templates",
       color: "blue"
-    },
-    {
-      title: "My Designs",
-      description: "Customize your QR designs",
-      icon: Images,
-      link: "/my-qrcodes",
-      color: "green"
-    },
-    {
-      title: "QR Guide",
-      description: "Learn how QR codes work",
-      icon: BookOpen,
-      link: "#qr-guide",
-      color: "orange"
     }
   ];
-
-
-  // Featured Templates
 
   const templates = [
     {
@@ -84,9 +64,6 @@ function DashboardHome() {
     }
   ];
 
-
-  // Design Showcase
-
   const designs = [
     {
       title: "Modern Dots",
@@ -102,9 +79,6 @@ function DashboardHome() {
     }
   ];
 
-
-  // QR Guide Steps
-
   const steps = [
     "Enter your website or link",
     "Generate your QR code",
@@ -112,12 +86,11 @@ function DashboardHome() {
     "Download your final QR code"
   ];
 
-
   return (
 
-    <div className="dashboard-home">
+    <main className="dashboard-home">
 
-      {/* Welcome Section */}
+      {/* WELCOME SECTION */}
 
       <section className="welcome-section">
 
@@ -135,17 +108,13 @@ function DashboardHome() {
             QR codes with just a few clicks.
           </p>
 
-          <Link
-            to="/create"
-            className="create-main-btn"
-          >
+          <Link to="/create" className="create-main-btn">
             <Plus size={19} />
             Create New QR
             <ArrowUpRight size={18} />
           </Link>
 
         </div>
-
 
         <div className="welcome-visual">
 
@@ -166,32 +135,28 @@ function DashboardHome() {
       </section>
 
 
-      {/* Quick Actions */}
+      {/* QUICK ACTIONS */}
 
       <section className="dashboard-section">
 
         <div className="section-heading">
-
           <div>
             <h2>Quick Actions</h2>
             <p>Access your favorite tools quickly.</p>
           </div>
-
         </div>
-
 
         <div className="quick-actions-grid">
 
-          {quickActions.map((item, index) => {
+          {quickActions.map((item) => {
 
             const Icon = item.icon;
 
             return (
-
               <Link
                 to={item.link}
                 className="quick-action-card"
-                key={index}
+                key={item.title}
               >
 
                 <div className={`action-icon ${item.color}`}>
@@ -209,7 +174,6 @@ function DashboardHome() {
                 />
 
               </Link>
-
             );
 
           })}
@@ -219,7 +183,7 @@ function DashboardHome() {
       </section>
 
 
-      {/* Featured Templates */}
+      {/* FEATURED TEMPLATES */}
 
       <section className="dashboard-section">
 
@@ -230,29 +194,24 @@ function DashboardHome() {
             <p>Choose a design for your next QR code.</p>
           </div>
 
-          <Link
-            to="/templates"
-            className="view-all-link"
-          >
+          <Link to="/templates" className="view-all-link">
             View All
             <ArrowRight size={16} />
           </Link>
 
         </div>
 
-
         <div className="templates-grid">
 
-          {templates.map((item, index) => {
+          {templates.map((item) => {
 
             const Icon = item.icon;
 
             return (
-
               <Link
                 to="/create"
                 className="template-card"
-                key={index}
+                key={item.title}
               >
 
                 <div className={`template-preview ${item.color}`}>
@@ -267,7 +226,6 @@ function DashboardHome() {
 
                 </div>
 
-
                 <div className="template-info">
 
                   <div>
@@ -280,7 +238,6 @@ function DashboardHome() {
                 </div>
 
               </Link>
-
             );
 
           })}
@@ -290,27 +247,24 @@ function DashboardHome() {
       </section>
 
 
-      {/* Design Showcase */}
+      {/* DESIGN SHOWCASE */}
 
       <section className="dashboard-section">
 
         <div className="section-heading">
-
           <div>
             <h2>Design Showcase</h2>
             <p>Get inspiration from different QR styles.</p>
           </div>
-
         </div>
-
 
         <div className="showcase-grid">
 
-          {designs.map((item, index) => (
+          {designs.map((item) => (
 
             <div
               className="showcase-card"
-              key={index}
+              key={item.title}
             >
 
               <div className={`showcase-qr ${item.style}`}>
@@ -318,11 +272,8 @@ function DashboardHome() {
               </div>
 
               <div className="showcase-info">
-
                 <h3>{item.title}</h3>
-
                 <span>Design Inspiration</span>
-
               </div>
 
             </div>
@@ -334,7 +285,7 @@ function DashboardHome() {
       </section>
 
 
-      {/* QR Guide */}
+      {/* QR GUIDE */}
 
       <section
         className="dashboard-section"
@@ -363,7 +314,6 @@ function DashboardHome() {
 
           </div>
 
-
           <div className="guide-steps">
 
             {steps.map((step, index) => (
@@ -385,11 +335,7 @@ function DashboardHome() {
 
           </div>
 
-
-          <Link
-            to="/create"
-            className="guide-btn"
-          >
+          <Link to="/create" className="guide-btn">
             Start Creating
             <ArrowRight size={18} />
           </Link>
@@ -398,7 +344,7 @@ function DashboardHome() {
 
       </section>
 
-    </div>
+    </main>
 
   );
 
