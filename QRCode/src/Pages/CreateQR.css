@@ -1,0 +1,305 @@
+
+/* Main Page */
+
+.create-qr-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  color: var(--text-color, #f8fafc);
+}
+
+/* Heading */
+
+.create-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.create-heading h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.create-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 0;
+}
+
+.heading-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #6366f1;
+  color: white;
+}
+
+/* Main Container */
+
+.create-qr-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 25px;
+}
+
+/* Cards */
+
+.qr-input-card,
+.qr-result-card {
+  padding: 27px;
+  border-radius: 15px;
+  border: 1px solid var(--border-color, #334155);
+  background: var(--card-bg, #1e293b);
+}
+
+/* Input Heading */
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 30px;
+}
+
+.input-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #6366f1;
+  color: white;
+}
+
+.card-heading h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.card-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Input */
+
+.qr-input-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.link-input-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color, #475569);
+  border-radius: 9px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.link-input-box:focus-within {
+  border-color: #818cf8;
+}
+
+.link-input-box input {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+}
+
+.link-input-box input::placeholder {
+  color: #94a3b8;
+}
+
+.clear-input-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.clear-input-btn:hover {
+  color: #ef4444;
+}
+
+/* Generate Button */
+
+.generate-qr-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #6366f1;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.generate-qr-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* Tip */
+
+.input-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 13px;
+  border-radius: 9px;
+  background: #6366f118;
+  color: #818cf8;
+}
+
+.input-tip p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* QR Result */
+
+.qr-result-card {
+  text-align: center;
+  height: fit-content;
+}
+
+.qr-result-card h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.qr-result-card > p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* QR Output */
+
+.qr-output {
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  border: 1px dashed var(--border-color, #475569);
+  border-radius: 12px;
+}
+
+.empty-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #64748b;
+}
+
+.empty-qr span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.empty-qr small {
+  font-size: 12px;
+}
+
+.generated-qr {
+  width: 230px;
+  height: 230px;
+  object-fit: contain;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+}
+
+/* Download Button */
+
+.download-qr-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #16a34a;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.download-qr-btn:hover {
+  background: #15803d;
+}
+
+/* Error */
+
+.qr-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .create-qr-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .create-qr-page {
+    padding: 16px;
+  }
+
+  .create-heading h1 {
+    font-size: 23px;
+  }
+
+  .create-heading p {
+    font-size: 12px;
+  }
+
+  .qr-input-card,
+  .qr-result-card {
+    padding: 18px;
+  }
+
+  .qr-output {
+    min-height: 250px;
+  }
+
+  .generated-qr {
+    width: 200px;
+    height: 200px;
+  }
+}

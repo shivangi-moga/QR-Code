@@ -8,17 +8,20 @@ import {
   BookOpen,
   ArrowUpRight,
   Globe,
-  Instagram,
-  BriefcaseBusiness,
-  Contact,
+  Briefcase,
+  UserRound,
+  Share2,
   Sparkles,
   ArrowRight
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
+
 import "./DashboardHome.css";
 
 function DashboardHome() {
+
+  // Quick Actions
 
   const quickActions = [
     {
@@ -37,7 +40,7 @@ function DashboardHome() {
     },
     {
       title: "My Designs",
-      description: "View your saved designs",
+      description: "Customize your QR designs",
       icon: Images,
       link: "/my-qrcodes",
       color: "green"
@@ -51,32 +54,38 @@ function DashboardHome() {
     }
   ];
 
+
+  // Featured Templates
+
   const templates = [
     {
       title: "Business QR",
       description: "Professional business design",
-      icon: BriefcaseBusiness,
-      color: "template-purple"
+      icon: Briefcase,
+      color: "purple"
     },
     {
       title: "Website QR",
       description: "Share your website easily",
       icon: Globe,
-      color: "template-blue"
+      color: "blue"
     },
     {
       title: "Social Media QR",
       description: "Connect your social profiles",
-      icon: Instagram,
-      color: "template-pink"
+      icon: Share2,
+      color: "pink"
     },
     {
       title: "Contact QR",
       description: "Share contact information",
-      icon: Contact,
-      color: "template-green"
+      icon: UserRound,
+      color: "green"
     }
   ];
+
+
+  // Design Showcase
 
   const designs = [
     {
@@ -93,6 +102,9 @@ function DashboardHome() {
     }
   ];
 
+
+  // QR Guide Steps
+
   const steps = [
     "Enter your website or link",
     "Generate your QR code",
@@ -100,7 +112,9 @@ function DashboardHome() {
     "Download your final QR code"
   ];
 
+
   return (
+
     <div className="dashboard-home">
 
       {/* Welcome Section */}
@@ -108,6 +122,7 @@ function DashboardHome() {
       <section className="welcome-section">
 
         <div className="welcome-content">
+
           <span className="welcome-tag">
             <Sparkles size={15} />
             YOUR QR DESIGN STUDIO
@@ -120,23 +135,32 @@ function DashboardHome() {
             QR codes with just a few clicks.
           </p>
 
-          <Link to="/create" className="create-main-btn">
+          <Link
+            to="/create"
+            className="create-main-btn"
+          >
             <Plus size={19} />
             Create New QR
             <ArrowUpRight size={18} />
           </Link>
+
         </div>
 
+
         <div className="welcome-visual">
+
           <div className="welcome-qr">
             <QrCode size={115} strokeWidth={1.5} />
           </div>
+
           <div className="floating-icon">
             <Palette size={25} />
           </div>
+
           <div className="floating-sparkle">
             <Sparkles size={22} />
           </div>
+
         </div>
 
       </section>
@@ -147,23 +171,29 @@ function DashboardHome() {
       <section className="dashboard-section">
 
         <div className="section-heading">
+
           <div>
             <h2>Quick Actions</h2>
             <p>Access your favorite tools quickly.</p>
           </div>
+
         </div>
+
 
         <div className="quick-actions-grid">
 
           {quickActions.map((item, index) => {
+
             const Icon = item.icon;
 
             return (
+
               <Link
                 to={item.link}
                 className="quick-action-card"
                 key={index}
               >
+
                 <div className={`action-icon ${item.color}`}>
                   <Icon size={25} />
                 </div>
@@ -177,8 +207,11 @@ function DashboardHome() {
                   className="action-arrow"
                   size={19}
                 />
+
               </Link>
+
             );
+
           })}
 
         </div>
@@ -191,22 +224,31 @@ function DashboardHome() {
       <section className="dashboard-section">
 
         <div className="section-heading">
+
           <div>
             <h2>Featured Templates</h2>
             <p>Choose a design for your next QR code.</p>
           </div>
 
-          <Link to="/templates" className="view-all-link">
-            View All <ArrowRight size={16} />
+          <Link
+            to="/templates"
+            className="view-all-link"
+          >
+            View All
+            <ArrowRight size={16} />
           </Link>
+
         </div>
+
 
         <div className="templates-grid">
 
           {templates.map((item, index) => {
+
             const Icon = item.icon;
 
             return (
+
               <Link
                 to="/create"
                 className="template-card"
@@ -214,25 +256,33 @@ function DashboardHome() {
               >
 
                 <div className={`template-preview ${item.color}`}>
+
                   <div className="template-qr">
                     <QrCode size={75} />
                   </div>
+
                   <span className="template-label">
                     QR STUDIO
                   </span>
+
                 </div>
 
+
                 <div className="template-info">
+
                   <div>
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
                   </div>
 
                   <Icon size={21} />
+
                 </div>
 
               </Link>
+
             );
+
           })}
 
         </div>
@@ -245,27 +295,38 @@ function DashboardHome() {
       <section className="dashboard-section">
 
         <div className="section-heading">
+
           <div>
             <h2>Design Showcase</h2>
             <p>Get inspiration from different QR styles.</p>
           </div>
+
         </div>
+
 
         <div className="showcase-grid">
 
           {designs.map((item, index) => (
-            <div className="showcase-card" key={index}>
+
+            <div
+              className="showcase-card"
+              key={index}
+            >
 
               <div className={`showcase-qr ${item.style}`}>
                 <QrCode size={95} strokeWidth={1.7} />
               </div>
 
               <div className="showcase-info">
+
                 <h3>{item.title}</h3>
+
                 <span>Design Inspiration</span>
+
               </div>
 
             </div>
+
           ))}
 
         </div>
@@ -275,24 +336,42 @@ function DashboardHome() {
 
       {/* QR Guide */}
 
-      <section className="dashboard-section" id="qr-guide">
+      <section
+        className="dashboard-section"
+        id="qr-guide"
+      >
 
         <div className="guide-section">
 
           <div className="guide-heading">
+
             <div>
-              <span className="guide-tag">GETTING STARTED</span>
+
+              <span className="guide-tag">
+                GETTING STARTED
+              </span>
+
               <h2>How QR Studio Works</h2>
-              <p>Create your customized QR code in four simple steps.</p>
+
+              <p>
+                Create your customized QR code in four simple steps.
+              </p>
+
             </div>
 
             <BookOpen size={45} />
+
           </div>
+
 
           <div className="guide-steps">
 
             {steps.map((step, index) => (
-              <div className="guide-step" key={index}>
+
+              <div
+                className="guide-step"
+                key={index}
+              >
 
                 <span className="step-number">
                   0{index + 1}
@@ -301,12 +380,18 @@ function DashboardHome() {
                 <p>{step}</p>
 
               </div>
+
             ))}
 
           </div>
 
-          <Link to="/create" className="guide-btn">
-            Start Creating <ArrowRight size={18} />
+
+          <Link
+            to="/create"
+            className="guide-btn"
+          >
+            Start Creating
+            <ArrowRight size={18} />
           </Link>
 
         </div>
@@ -314,7 +399,9 @@ function DashboardHome() {
       </section>
 
     </div>
+
   );
+
 }
 
 export default DashboardHome;

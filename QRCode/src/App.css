@@ -1,14 +1,28 @@
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* BODY */
+
 body {
   font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
   background: #0f172a;
 }
+
+/* ROOT */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* APP CONTAINER */
 
 .app-container {
   display: flex;
@@ -16,15 +30,21 @@ body {
   width: 100%;
 }
 
+/* DARK THEME */
+
 .app-container.dark {
   background: #0f172a;
   color: white;
 }
 
+/* LIGHT THEME */
+
 .app-container.light {
   background: #f8fafc;
   color: #1e293b;
 }
+
+/* MAIN CONTENT */
 
 .main-content {
   flex: 1;
@@ -32,4 +52,3 @@ body {
   padding: 25px;
   overflow-x: hidden;
 }
-    
