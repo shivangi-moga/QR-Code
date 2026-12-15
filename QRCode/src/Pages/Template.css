@@ -666,6 +666,28 @@ body.dark .select-frame-btn {
 
 }
 
+/* BOTTOM FRAME CUT FIX */
+
+.final-frame {
+  padding: 12px;
+  margin: 35px auto;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.final-frame .tech-qr-inner {
+  padding-bottom: 20px;
+  margin-bottom: 0;
+  overflow: visible;
+}
+
+.final-frame .tech-qr-inner h5 {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+}
+
 /* =========================================
    EXTRA SMALL MOBILE
 ========================================= */

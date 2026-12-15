@@ -197,28 +197,32 @@ function Template() {
 
       </div>
 
-      {/* Final Preview */}
       <div className="final-preview-section">
 
         <h3>Final QR Preview</h3>
 
         {qrImage ? (
           <>
-            <div
-              ref={frameRef}
-              className={`tech-qr-frame final-frame ${activeFrame.className}`}
-            >
+           <div className="download-capture-area" ref={frameRef}>
+            
+              <div
+              
+                  className={`tech-qr-frame final-frame ${activeFrame.className}`}
+              >
+
               <div className="tech-qr-inner">
 
-                <img
-                  src={qrImage}
+               <img
+                 src={qrImage}
                   alt="Final QR Code"
                 />
 
-                <h5>SCAN ME</h5>
+      <h5>SCAN ME</h5>
 
-              </div>
-            </div>
+    </div>
+  </div>
+
+</div>
 
             <div>
               <p className="selected-name">
