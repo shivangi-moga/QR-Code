@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 import QRCodeStyling from "qr-code-styling";
 import Qrcodestyling from "./Qrcodestyling.jsx";
@@ -16,6 +17,8 @@ function CreateQR() {
   const qrRef = useRef(null);
   const qrCode = useRef(null);
 
+  // QR Settings
+
   const [settings, setSettings] = useState({
     theme: "default",
     pattern: "square",
@@ -32,7 +35,7 @@ function CreateQR() {
     exportSize: 1024
   });
 
-  // Initialize QR Code
+  // INITIAL QR CODE
 
   useEffect(() => {
 
@@ -42,7 +45,7 @@ function CreateQR() {
       height: 300,
       type: "canvas",
 
-      data: "https://example.com",
+      data: "",
 
       margin: settings.margin,
 
@@ -91,7 +94,7 @@ function CreateQR() {
 
   }, []);
 
-  // Update QR Code
+  // UPDATE QR CODE
 
   useEffect(() => {
 
@@ -129,7 +132,7 @@ function CreateQR() {
       width: 300,
       height: 300,
 
-      data: generatedLink || "https://example.com",
+      data: generatedLink,
 
       margin: settings.margin,
 
@@ -162,22 +165,22 @@ function CreateQR() {
 
   }, [generatedLink, settings]);
 
-  // Generate QR Code
+  // GENERATE QR
 
   function generateQR() {
 
-    if (link.trim() === "") {
+    const cleanLink = link.trim();
 
+    if (cleanLink === "") {
       alert("Please enter a valid Link");
       return;
-
     }
 
     try {
 
-      new URL(link.trim());
+      new URL(cleanLink);
 
-      setGeneratedLink(link.trim());
+      setGeneratedLink(cleanLink);
 
     } catch {
 
@@ -187,7 +190,7 @@ function CreateQR() {
 
   }
 
-  // Download QR Code
+  // DOWNLOAD QR
 
   async function downloadQR(format) {
 
@@ -254,7 +257,7 @@ function CreateQR() {
 
           </div>
 
-          {/* URL INPUT */}
+          {/* INPUT SECTION */}
 
           <div className="qr-input-section">
 
@@ -305,7 +308,7 @@ function CreateQR() {
 
           <div className="qr-preview-card">
 
-            {/* QR Code */}
+            {/* QR PREVIEW */}
 
             <div className="qr-box">
 
@@ -316,7 +319,7 @@ function CreateQR() {
 
             </div>
 
-            {/* QR Status */}
+            {/* QR STATUS */}
 
             <p className="qr-status">
 
@@ -326,7 +329,7 @@ function CreateQR() {
 
             </p>
 
-            {/* Download Buttons */}
+            {/* DOWNLOAD SECTION */}
 
             <div className="download-section">
 
@@ -350,10 +353,13 @@ function CreateQR() {
                   Download SVG
                 </button>
 
-                <Link to="/templates" className="template-page-btn">
+                <Link
+                  to="/templates"
+                  className="template-page-btn"
+                >
                   <Palette size={18} />
-                      Go to Templates
-                  </Link>
+                  Go to Templates
+                </Link>
 
               </div>
 

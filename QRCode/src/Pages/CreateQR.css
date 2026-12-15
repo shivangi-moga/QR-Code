@@ -1,6 +1,4 @@
 
-/* MAIN PAGE */
-
 .create-qr-page {
   width: 100%;
   min-height: 100vh;
@@ -10,7 +8,6 @@
   transition: 0.3s ease;
 }
 
-/* MAIN CARD */
 
 .create-qr-card {
   display: grid;
@@ -27,7 +24,6 @@
   min-width: 0;
 }
 
-/* HEADING */
 
 .qr-heading {
   margin-bottom: 25px;
@@ -46,7 +42,6 @@
   line-height: 1.6;
 }
 
-/* INPUT SECTION */
 
 .qr-input-section {
   display: flex;
@@ -91,14 +86,12 @@
   background: #6540d9;
 }
 
-/* CUSTOMIZATION */
 
 .qr-customization-wrapper {
   width: 100%;
   min-width: 0;
 }
 
-/* RIGHT SECTION */
 
 .create-qr-right {
   position: sticky;
@@ -129,7 +122,6 @@
   border-radius: 20px;
 }
 
-/* QR PREVIEW CARD */
 
 .qr-preview-card {
   width: 100%;
@@ -142,7 +134,6 @@
   align-items: center;
 }
 
-/* QR BOX */
 
 .qr-box {
   width: 100%;
@@ -155,7 +146,6 @@
   border-radius: 12px;
 }
 
-/* QR RENDER TARGET */
 
 .qr-render-target {
   display: flex;
@@ -170,7 +160,6 @@
   height: auto;
 }
 
-/* QR STATUS */
 
 .qr-status {
   margin: 18px 0 5px;
@@ -179,7 +168,6 @@
   color: var(--muted-color);
 }
 
-/* DOWNLOAD SECTION */
 
 .download-section {
   width: 100%;
@@ -197,45 +185,60 @@
   margin-bottom: 22px;
 }
 
-/* DOWNLOAD BUTTONS */
 
 .download-buttons {
   display: flex;
-  gap: 15px;
+  flex-direction: column;
+  gap: 12px;
   width: 100%;
 }
 
-.download-buttons button {
-  flex: 1;
-  padding: 16px 12px;
-  border: none;
-  border-radius: 10px;
-  background: var(--primary-color);
+
+.download-buttons button,
+.download-buttons .template-page-btn {
+  width: 100%;
+  min-height: 60px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
   color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
   cursor: pointer;
   transition: 0.3s ease;
-  opacity: 1;
 }
 
-.download-buttons button:hover {
-  background: #6540d9;
+.download-buttons button:hover:not(:disabled),
+.download-buttons .template-page-btn:hover {
+  background: linear-gradient(135deg, #6366f1, #9333ea);
   transform: translateY(-2px);
 }
 
-.download-buttons button:active {
-  transform: scale(0.98);
+/* ACTIVE */
+
+.download-buttons button:active:not(:disabled),
+.download-buttons .template-page-btn:active {
+  transform: scale(0.97);
 }
 
+/* DISABLED */
+
 .download-buttons button:disabled {
-  opacity: 0.5;
+  opacity: 1;
   cursor: not-allowed;
 }
 
 /* TABLET */
 
 @media (max-width: 1000px) {
+
   .create-qr-card {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -244,11 +247,13 @@
   .create-qr-right {
     position: static;
   }
+
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
+
   .create-qr-page {
     padding: 15px;
   }
@@ -281,11 +286,18 @@
     padding: 15px;
   }
 
+  .download-section h3 {
+    font-size: 18px;
+  }
+
   .download-buttons {
     flex-direction: column;
   }
 
-  .download-buttons button {
+  .download-buttons button,
+  .download-buttons .template-page-btn {
     width: 100%;
+    min-height: 60px;
   }
+
 }

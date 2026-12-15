@@ -461,24 +461,265 @@ body.dark .select-frame-btn {
   border: 1px solid #4f46e5;
 }
 
-/* Responsive */
 
-@media (max-width: 900px) {
-  .frames-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+/* =========================================
+   MOBILE RESPONSIVE - TEMPLATE PAGE
+   Dashboard Matching Side Spacing
+========================================= */
 
 @media (max-width: 550px) {
-  .frames-grid {
-    grid-template-columns: 1fr;
+
+  .template-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+  /* HEADER */
+  .template-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
   }
 
+  .template-header h2 {
+    font-size: 23px;
+  }
+
+  .template-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .template-icon {
+    padding: 10px;
+    flex-shrink: 0;
+  }
+
+  /* UPLOAD SECTION */
   .template-upload {
+    width: 100%;
+    padding: 18px;
+    gap: 12px;
     flex-wrap: wrap;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+  }
+
+  .upload-icon {
+    padding: 12px;
+  }
+
+  .upload-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .upload-details h3 {
+    font-size: 15px;
+  }
+
+  .upload-details p {
+    font-size: 12px;
+    line-height: 1.5;
   }
 
   .upload-btn {
     margin-left: 0;
+    padding: 10px 14px;
+    font-size: 12px;
   }
+
+  /* FRAME HEADING */
+  .frames-heading {
+    width: 100%;
+    margin-bottom: 15px;
+    gap: 8px;
+  }
+
+  .frames-heading h3 {
+    font-size: 17px;
+  }
+
+  .frames-heading p {
+    font-size: 11px;
+  }
+
+  .frames-heading > span {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  /* FRAME GRID */
+  .frames-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    box-sizing: border-box;
+  }
+
+  /* FRAME CARD */
+  .frame-card {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+
+  .frame-card-title {
+    gap: 5px;
+  }
+
+  .frame-card-title h4 {
+    font-size: 13px;
+  }
+
+  .frame-check {
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  /* QR PREVIEW */
+  .mini-frame-area {
+    width: 100%;
+    min-height: 150px;
+    padding: 8px;
+    margin: 12px 0;
+    box-sizing: border-box;
+  }
+
+  .tech-qr-frame {
+    max-width: 100%;
+    padding: 5px;
+  }
+
+  .tech-qr-inner {
+    padding: 7px;
+  }
+
+  .tech-qr-inner img {
+    width: 100px;
+    height: 100px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .tech-qr-inner h5 {
+    font-size: 12px;
+  }
+
+  /* SELECT BUTTON */
+  .select-frame-btn {
+    width: 100%;
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+
+  /* FINAL PREVIEW */
+  .final-preview-section {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    box-sizing: border-box;
+  }
+
+  .final-preview-section h3 {
+    font-size: 17px;
+  }
+
+  .final-frame {
+    max-width: 100%;
+    margin: 15px auto;
+  }
+
+  .final-frame .tech-qr-inner img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .selected-name {
+    font-size: 12px;
+  }
+
+  /* DOWNLOAD BUTTON */
+  .final-download-btn {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  /* TEMPLATE PAGE BUTTON */
+  .template-page-btn {
+    padding: 11px 15px;
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+ .template-page {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+  .template-header h2 {
+    font-size: 20px;
+  }
+
+  .template-upload {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .frames-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .frame-card {
+    padding: 8px;
+  }
+
+  .mini-frame-area {
+    min-height: 125px;
+    padding: 6px;
+  }
+
+  .tech-qr-inner {
+    padding: 5px;
+  }
+
+  .tech-qr-inner img {
+    width: 85px;
+    height: 85px;
+  }
+
+  .frame-card-title h4 {
+    font-size: 11px;
+  }
+
+  .select-frame-btn {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+
+  .final-preview-section {
+    padding: 12px;
+  }
+
 }
