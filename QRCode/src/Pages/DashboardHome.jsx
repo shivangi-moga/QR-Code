@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
-
 import "./DashboardHome.css";
 
 function DashboardHome() {
@@ -65,18 +64,9 @@ function DashboardHome() {
   ];
 
   const designs = [
-    {
-      title: "Modern Dots",
-      style: "dots"
-    },
-    {
-      title: "Gradient Style",
-      style: "gradient"
-    },
-    {
-      title: "Classic Style",
-      style: "classic"
-    }
+    { title: "Modern Dots", style: "dots" },
+    { title: "Gradient Style", style: "gradient" },
+    { title: "Classic Style", style: "classic" }
   ];
 
   const steps = [
@@ -87,7 +77,6 @@ function DashboardHome() {
   ];
 
   return (
-
     <main className="dashboard-home">
 
       {/* WELCOME SECTION */}
@@ -134,7 +123,6 @@ function DashboardHome() {
 
       </section>
 
-
       {/* QUICK ACTIONS */}
 
       <section className="dashboard-section">
@@ -158,7 +146,6 @@ function DashboardHome() {
                 className="quick-action-card"
                 key={item.title}
               >
-
                 <div className={`action-icon ${item.color}`}>
                   <Icon size={25} />
                 </div>
@@ -172,7 +159,6 @@ function DashboardHome() {
                   className="action-arrow"
                   size={19}
                 />
-
               </Link>
             );
 
@@ -181,7 +167,6 @@ function DashboardHome() {
         </div>
 
       </section>
-
 
       {/* FEATURED TEMPLATES */}
 
@@ -246,7 +231,6 @@ function DashboardHome() {
 
       </section>
 
-
       {/* DESIGN SHOWCASE */}
 
       <section className="dashboard-section">
@@ -283,7 +267,6 @@ function DashboardHome() {
         </div>
 
       </section>
-
 
       {/* QR GUIDE */}
 
@@ -335,7 +318,13 @@ function DashboardHome() {
 
           </div>
 
-          <Link to="/create" className="guide-btn">
+          {/* START CREATING BUTTON */}
+
+          <Link
+            to="/create"
+            className="guide-btn"
+            onClick={() => window.scrollTo(0, 0)}
+          >
             Start Creating
             <ArrowRight size={18} />
           </Link>
@@ -345,9 +334,7 @@ function DashboardHome() {
       </section>
 
     </main>
-
   );
-
 }
 
 export default DashboardHome;
